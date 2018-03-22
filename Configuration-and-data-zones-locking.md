@@ -65,3 +65,13 @@ mos -X atca-set-config atca-aws-test.yaml --dry-run=false
 mos -X atca-lock-zone config --dry-run=false
 mos -X atca-lock-zone data --dry-run=false
 ```
+
+## Troubleshooting
+
+|              | no lock                  | config zone              | config+data zone   | note                                         |
+|--------------|--------------------------|--------------------------|--------------------|----------------------------------------------|
+| atcab_random | :x: return 0xFFFF0000... | :heavy_check_mark:       | :heavy_check_mark: |                                              |
+| atcab_sha    | :heavy_check_mark:       | :heavy_check_mark:       | :heavy_check_mark: |                                              |
+| atcab_genkey |                          |                          |                    |                                              |
+| atcab_sign   | :x:                      | :heavy_check_mark:       | :heavy_check_mark: |                                              |
+| atcab_ecdh   | :x:                      | :x: ATCA_EXECUTION_ERROR | :heavy_check_mark: | ATCA_PARSE_ERROR if bit 2 of SlotConfig is 0 |
